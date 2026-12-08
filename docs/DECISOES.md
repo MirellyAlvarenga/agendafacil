@@ -28,6 +28,25 @@ Registro das decisões técnicas e de regra de negócio. Serve de base para o RE
 | RN08 | Segunda a sábado, das 08h00 às 18h00. O serviço precisa **terminar** até as 18h00. | 400 `FORA_DO_EXPEDIENTE` |
 | RN09 | Início em múltiplos de 30 minutos (08h00, 08h30...). | 400 `HORARIO_FORA_DO_SLOT` |
 
+### Ordem das validações no `POST /appointments`
+
+1. RN01, pelo Bean Validation no controller. Todos os campos inválidos voltam juntos em `campos`.
+2. RN02: o serviço existe?
+3. RN03: a data é futura?
+4. RN09: o início está em um slot de 30 minutos?
+5. RN08: o serviço cabe no expediente? Depende da duração do serviço, por isso vem depois da RN02.
+6. RN04: há conflito com algum agendamento CONFIRMADO?
+7. Gravação com `saveAndFlush` (RN07). Se a exclusion constraint barrar a gravação (`23P01`), a resposta também é 409.
+
+O primeiro erro de regra encontrado interrompe a verificação. Nome e contato são gravados sem espaços nas pontas.
+
+### Outras decisões de implementação
+
+- **Cancelamento de agendamento que já passou:** é permitido. A RN05 só exige que o agendamento exista e esteja CONFIRMADO.
+- **Formato das datas nas respostas:** `dataHora` e `dataHoraFim` saem como `2026-12-15T10:00`, igual ao formato de entrada. `criadoEm` e `canceladoEm` incluem os segundos.
+- **Filtro `?data=` do RF03:** considera os agendamentos que **começam** naquele dia.
+- **Testes:** o relógio fica fixo em segunda-feira, 14/12/2026, 09:10 (`ClockFixo`), para que os resultados não mudem com a data em que os testes rodam.
+
 ### Disponibilidade (RF05) - `GET /appointments/availability?data=&serviceId=`
 
 | Situação | Resposta |
