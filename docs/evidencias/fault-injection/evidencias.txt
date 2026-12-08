@@ -1,0 +1,14 @@
+Fault Injection - execução de 2026-12-08T19:04:17
+
+[FI-01a] resposta com falha injetada: HTTP 500 {"status":500,"erro":"ERRO_INTERNO","mensagem":"Não foi possível processar a solicitação. Nenhuma alteração foi realizada."}
+[FI-01a] agendamentos no banco após a falha: 0
+[FI-01a] nova tentativa, sem falha: 201
+[FI-01b] INSERT executado com id [2] e falha logo em seguida: HTTP 500 {"status":500,"erro":"ERRO_INTERNO","mensagem":"Não foi possível processar a solicitação. Nenhuma alteração foi realizada."}
+[FI-01b] agendamentos no banco após o rollback: 0
+[FI-02] cancelamento com falha injetada: HTTP 500 {"status":500,"erro":"ERRO_INTERNO","mensagem":"Não foi possível processar a solicitação. Nenhuma alteração foi realizada."}
+[FI-02] estado no banco após a falha: {status=CONFIRMADO, cancelado_em=null}
+[FI-02] nova tentativa de cancelamento, sem falha: 200
+[FI-03] requisição isolada: HTTP 200 em 1047 ms
+[FI-03] 15 requisições simultâneas, pool de 10 conexões: 15 com HTTP 200, mais rápida 1047 ms, mais lenta 2177 ms
+[FI-04a] COM constraint -> respostas {201=1, 409=19}, agendamentos gravados: 1
+[FI-04b] SEM constraint -> respostas {201=10, 409=10}, agendamentos gravados: 10

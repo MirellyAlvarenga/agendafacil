@@ -76,6 +76,8 @@ O banco garante a regra mesmo que a aplicação falhe. A violação gera SQLSTAT
 - sem a constraint (removida no teste): mais de um registro gravado, o que demonstra o defeito;
 - com a constraint: exatamente 1 gravado e 19 respostas 409.
 
+Resultado obtido: **10 gravados sem a constraint** (o mesmo número de conexões do pool) e **1 gravado com a constraint**. Detalhes no cenário FI-04 de [FAULT_INJECTION.md](FAULT_INJECTION.md).
+
 Os experimentos de desempenho usam `GET /appointments/availability`, que só lê dados e por isso não expõe a condição de corrida. Um script k6 extra só com `POST` pode complementar a demonstração.
 
 ## Fault Injection e JPA
