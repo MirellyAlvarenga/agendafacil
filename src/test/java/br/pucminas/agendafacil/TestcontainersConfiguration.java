@@ -7,7 +7,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 @TestConfiguration(proxyBeanMethods = false)
-class TestcontainersConfiguration {
+public class TestcontainersConfiguration {
 
 	/** Mesma imagem do docker-compose.yml: testes e aplicação rodam na mesma versão do banco. */
 	static final String POSTGRES_IMAGE = "postgres:17-alpine";
