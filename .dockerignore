@@ -1,0 +1,7 @@
+target/
+.git/
+.idea/
+.vscode/
+*.iml
+k6/
+docs/
