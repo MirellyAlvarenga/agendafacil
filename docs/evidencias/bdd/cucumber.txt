@@ -1,0 +1,173 @@
+
+@RF01 @sucesso
+Cenário: Listar os serviços cadastrados               # classpath:features/01_servicos.feature:8
+  ✔ Quando o cliente consulta os serviços disponíveis # br.pucminas.agendafacil.bdd.ConsultaSteps.oClienteConsultaOsServicosDisponiveis()
+  ✔ Então o sistema deve responder com status 200     # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveResponderComStatus(int)
+  ✔ E devem ser listados os serviços:                 # br.pucminas.agendafacil.bdd.ConsultaSteps.devemSerListadosOsServicos(java.util.List)
+      | nome          | duracaoMinutos | preco  |
+      | Corte         | 30             | 40.00  |
+      | Barba         | 30             | 30.00  |
+      | Corte + Barba | 60             | 65.00  |
+      | Coloração     | 90             | 120.00 |
+
+@RF02 @sucesso
+Cenário: Agendamento realizado com sucesso                                                          # classpath:features/02_agendamento.feature:11
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                   # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Dado que existe o serviço "Corte" com duração de 30 minutos                                     # br.pucminas.agendafacil.bdd.AgendamentoSteps.queExisteOServico(java.lang.String,int)
+  ✔ E que o horário "2026-12-15T10:00" está disponível para o serviço "Corte"                       # br.pucminas.agendafacil.bdd.ConsultaSteps.queOHorarioEstaDisponivel(java.lang.String,java.lang.String)
+  ✔ Quando o cliente "Ana Souza" solicita um agendamento do serviço "Corte" para "2026-12-15T10:00" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve confirmar o agendamento                                                    # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveConfirmarOAgendamento()
+  ✔ E o agendamento deve terminar em "2026-12-15T10:30"                                             # br.pucminas.agendafacil.bdd.AgendamentoSteps.oAgendamentoDeveTerminarEm(java.lang.String)
+  ✔ E o horário "2026-12-15T10:00" não deve estar mais disponível para o serviço "Corte"            # br.pucminas.agendafacil.bdd.ConsultaSteps.oHorarioNaoDeveEstarMaisDisponivel(java.lang.String,java.lang.String)
+
+@RF02 @RN04 @regra-de-negocio
+Cenário: Impedir agendamento em horário ocupado                                                      # classpath:features/02_agendamento.feature:20
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                    # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Dado que existe um agendamento confirmado do serviço "Corte" para "2026-12-15T10:00"             # br.pucminas.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoConfirmado(java.lang.String,java.lang.String)
+  ✔ Quando o cliente "Bruno Lima" solicita um agendamento do serviço "Corte" para "2026-12-15T10:00" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve rejeitar a solicitação com status 409 e erro "HORARIO_INDISPONIVEL"         # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
+  ✔ E a mensagem deve ser "O horário solicitado não está disponível"                                 # br.pucminas.agendafacil.bdd.AgendamentoSteps.aMensagemDeveSer(java.lang.String)
+  ✔ E deve existir apenas 1 agendamento gravado                                                      # br.pucminas.agendafacil.bdd.AgendamentoSteps.deveExistirApenasAgendamentoGravado(int)
+
+@RF02 @RN04 @regra-de-negocio
+Esquema do Cenário: Conflito de horário considera a duração dos serviços                             # classpath:features/02_agendamento.feature:35
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                    # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Dado que existe um agendamento confirmado do serviço "Corte" para "2026-12-15T10:00"             # br.pucminas.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoConfirmado(java.lang.String,java.lang.String)
+  ✔ Quando o cliente "Carla Dias" solicita um agendamento do serviço "Barba" para "2026-12-15T10:00" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve responder com status 409                                                    # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveResponderComStatus(int)
+
+@RF02 @RN04 @regra-de-negocio
+Esquema do Cenário: Conflito de horário considera a duração dos serviços                                 # classpath:features/02_agendamento.feature:36
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Dado que existe um agendamento confirmado do serviço "Corte" para "2026-12-15T10:00"                 # br.pucminas.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoConfirmado(java.lang.String,java.lang.String)
+  ✔ Quando o cliente "Carla Dias" solicita um agendamento do serviço "Coloração" para "2026-12-15T09:00" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve responder com status 409                                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveResponderComStatus(int)
+
+@RF02 @RN04 @regra-de-negocio
+Esquema do Cenário: Conflito de horário considera a duração dos serviços                                 # classpath:features/02_agendamento.feature:37
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Dado que existe um agendamento confirmado do serviço "Corte" para "2026-12-15T10:00"                 # br.pucminas.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoConfirmado(java.lang.String,java.lang.String)
+  ✔ Quando o cliente "Carla Dias" solicita um agendamento do serviço "Coloração" para "2026-12-15T09:30" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve responder com status 409                                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveResponderComStatus(int)
+
+@RF02 @RN04 @regra-de-negocio
+Esquema do Cenário: Conflito de horário considera a duração dos serviços                             # classpath:features/02_agendamento.feature:38
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                    # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Dado que existe um agendamento confirmado do serviço "Corte" para "2026-12-15T10:00"             # br.pucminas.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoConfirmado(java.lang.String,java.lang.String)
+  ✔ Quando o cliente "Carla Dias" solicita um agendamento do serviço "Corte" para "2026-12-15T10:30" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve responder com status 201                                                    # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveResponderComStatus(int)
+
+@RF02 @RN04 @regra-de-negocio
+Esquema do Cenário: Conflito de horário considera a duração dos serviços                                 # classpath:features/02_agendamento.feature:39
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Dado que existe um agendamento confirmado do serviço "Corte" para "2026-12-15T10:00"                 # br.pucminas.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoConfirmado(java.lang.String,java.lang.String)
+  ✔ Quando o cliente "Carla Dias" solicita um agendamento do serviço "Coloração" para "2026-12-15T08:30" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve responder com status 201                                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveResponderComStatus(int)
+
+@RF02 @RN03 @falha
+Cenário: Rejeitar agendamento em data passada                                                       # classpath:features/02_agendamento.feature:42
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                   # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando o cliente "Ana Souza" solicita um agendamento do serviço "Corte" para "2026-12-14T08:00" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve rejeitar a solicitação com status 400 e erro "DATA_PASSADA"                # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
+  ✔ E nenhum agendamento deve ter sido gravado                                                      # br.pucminas.agendafacil.bdd.AgendamentoSteps.nenhumAgendamentoDeveTerSidoGravado()
+
+@RF02 @RN08 @RN09 @falha
+Esquema do Cenário: Rejeitar agendamento fora do expediente ou fora dos intervalos de 30 minutos    # classpath:features/02_agendamento.feature:54
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                   # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando o cliente "Ana Souza" solicita um agendamento do serviço "Corte" para "2026-12-15T07:30" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve rejeitar a solicitação com status 400 e erro "FORA_DO_EXPEDIENTE"          # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
+
+@RF02 @RN08 @RN09 @falha
+Esquema do Cenário: Rejeitar agendamento fora do expediente ou fora dos intervalos de 30 minutos        # classpath:features/02_agendamento.feature:55
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                       # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando o cliente "Ana Souza" solicita um agendamento do serviço "Coloração" para "2026-12-15T17:00" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve rejeitar a solicitação com status 400 e erro "FORA_DO_EXPEDIENTE"              # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
+
+@RF02 @RN08 @RN09 @falha
+Esquema do Cenário: Rejeitar agendamento fora do expediente ou fora dos intervalos de 30 minutos    # classpath:features/02_agendamento.feature:56
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                   # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando o cliente "Ana Souza" solicita um agendamento do serviço "Corte" para "2026-12-20T10:00" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve rejeitar a solicitação com status 400 e erro "FORA_DO_EXPEDIENTE"          # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
+
+@RF02 @RN08 @RN09 @falha
+Esquema do Cenário: Rejeitar agendamento fora do expediente ou fora dos intervalos de 30 minutos    # classpath:features/02_agendamento.feature:57
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                   # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando o cliente "Ana Souza" solicita um agendamento do serviço "Corte" para "2026-12-15T10:15" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaUmAgendamento(java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve rejeitar a solicitação com status 400 e erro "HORARIO_FORA_DO_SLOT"        # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
+
+@RF02 @RN01 @falha
+Cenário: Rejeitar agendamento com dados do cliente inválidos                                                         # classpath:features/02_agendamento.feature:60
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                                    # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando um cliente envia um agendamento com nome "A" e contato "123" para o serviço "Corte" em "2026-12-15T10:00" # br.pucminas.agendafacil.bdd.AgendamentoSteps.umClienteEnviaUmAgendamento(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ✔ Então o sistema deve rejeitar a solicitação com status 400 e erro "VALIDACAO"                                    # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
+  ✔ E os campos inválidos devem ser:                                                                                 # br.pucminas.agendafacil.bdd.AgendamentoSteps.osCamposInvalidosDevemSer(java.util.List)
+      | clienteContato |
+      | clienteNome    |
+  ✔ E nenhum agendamento deve ter sido gravado                                                                       # br.pucminas.agendafacil.bdd.AgendamentoSteps.nenhumAgendamentoDeveTerSidoGravado()
+
+@RF02 @RN02 @falha
+Cenário: Rejeitar agendamento de serviço não cadastrado                                               # classpath:features/02_agendamento.feature:69
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                     # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando o cliente "Ana Souza" solicita um agendamento do serviço de id 999 para "2026-12-15T10:00" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaAgendamentoPorId(java.lang.String,long,java.lang.String)
+  ✔ Então o sistema deve rejeitar a solicitação com status 404 e erro "SERVICO_NAO_ENCONTRADO"        # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
+  ✔ E a mensagem deve ser "Serviço não encontrado"                                                    # br.pucminas.agendafacil.bdd.AgendamentoSteps.aMensagemDeveSer(java.lang.String)
+
+@RF04 @RN05 @RN06 @regra-de-negocio
+Cenário: Cancelar agendamento libera o horário                                           # classpath:features/03_cancelamento.feature:11
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Dado que existe um agendamento confirmado do serviço "Corte" para "2026-12-15T10:00" # br.pucminas.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoConfirmado(java.lang.String,java.lang.String)
+  ✔ Quando o cliente solicita o cancelamento desse agendamento                           # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaOCancelamentoDesseAgendamento()
+  ✔ Então o status do agendamento deve ser "CANCELADO"                                   # br.pucminas.agendafacil.bdd.AgendamentoSteps.oStatusDoAgendamentoDeveSer(java.lang.String)
+  ✔ E o horário "2026-12-15T10:00" deve estar disponível para o serviço "Corte"          # br.pucminas.agendafacil.bdd.ConsultaSteps.oHorarioDeveEstarDisponivel(java.lang.String,java.lang.String)
+  ✔ E outro cliente deve conseguir agendar o serviço "Corte" para "2026-12-15T10:00"     # br.pucminas.agendafacil.bdd.AgendamentoSteps.outroClienteDeveConseguirAgendar(java.lang.String,java.lang.String)
+
+@RF04 @RN05 @falha
+Cenário: Não permitir cancelar um agendamento já cancelado                                       # classpath:features/03_cancelamento.feature:19
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Dado que existe um agendamento cancelado do serviço "Corte" para "2026-12-15T10:00"          # br.pucminas.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoCancelado(java.lang.String,java.lang.String)
+  ✔ Quando o cliente solicita o cancelamento desse agendamento                                   # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaOCancelamentoDesseAgendamento()
+  ✔ Então o sistema deve rejeitar a solicitação com status 409 e erro "AGENDAMENTO_JA_CANCELADO" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
+  ✔ E a mensagem deve ser "Agendamento já cancelado"                                             # br.pucminas.agendafacil.bdd.AgendamentoSteps.aMensagemDeveSer(java.lang.String)
+
+@RF04 @RN05 @falha
+Cenário: Não permitir cancelar um agendamento inexistente                                          # classpath:features/03_cancelamento.feature:26
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                                  # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando o cliente solicita o cancelamento do agendamento de id 999                              # br.pucminas.agendafacil.bdd.AgendamentoSteps.oClienteSolicitaOCancelamentoDoAgendamentoDeId(long)
+  ✔ Então o sistema deve rejeitar a solicitação com status 404 e erro "AGENDAMENTO_NAO_ENCONTRADO" # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
+
+@RF05 @RN04 @regra-de-negocio
+Cenário: Horários ocupados não aparecem, considerando a duração do serviço                   # classpath:features/04_disponibilidade.feature:11
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                            # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Dado que existe um agendamento confirmado do serviço "Corte" para "2026-12-15T10:00"     # br.pucminas.agendafacil.bdd.AgendamentoSteps.queExisteUmAgendamentoConfirmado(java.lang.String,java.lang.String)
+  ✔ Quando o cliente consulta os horários disponíveis do serviço "Coloração" em "2026-12-15" # br.pucminas.agendafacil.bdd.ConsultaSteps.oClienteConsultaOsHorariosDisponiveis(java.lang.String,java.lang.String)
+  ✔ Então o sistema deve responder com status 200                                            # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveResponderComStatus(int)
+  ✔ E os horários disponíveis devem incluir:                                                 # br.pucminas.agendafacil.bdd.ConsultaSteps.osHorariosDisponiveisDevemIncluir(java.util.List)
+      | 2026-12-15T08:00 |
+      | 2026-12-15T08:30 |
+      | 2026-12-15T10:30 |
+      | 2026-12-15T16:30 |
+  ✔ E os horários disponíveis não devem incluir:                                             # br.pucminas.agendafacil.bdd.ConsultaSteps.osHorariosDisponiveisNaoDevemIncluir(java.util.List)
+      | 2026-12-15T09:00 |
+      | 2026-12-15T09:30 |
+      | 2026-12-15T10:00 |
+      | 2026-12-15T17:00 |
+
+@RF05 @RN03
+Cenário: No dia atual, só aparecem horários futuros                                      # classpath:features/04_disponibilidade.feature:27
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando o cliente consulta os horários disponíveis do serviço "Corte" em "2026-12-14" # br.pucminas.agendafacil.bdd.ConsultaSteps.oClienteConsultaOsHorariosDisponiveis(java.lang.String,java.lang.String)
+  ✔ Então o primeiro horário disponível deve ser "2026-12-14T09:30"                      # br.pucminas.agendafacil.bdd.ConsultaSteps.oPrimeiroHorarioDisponivelDeveSer(java.lang.String)
+  ✔ E o último horário disponível deve ser "2026-12-14T17:30"                            # br.pucminas.agendafacil.bdd.ConsultaSteps.oUltimoHorarioDisponivelDeveSer(java.lang.String)
+
+@RF05 @RN08
+Cenário: Domingo não tem horários disponíveis                                            # classpath:features/04_disponibilidade.feature:33
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando o cliente consulta os horários disponíveis do serviço "Corte" em "2026-12-20" # br.pucminas.agendafacil.bdd.ConsultaSteps.oClienteConsultaOsHorariosDisponiveis(java.lang.String,java.lang.String)
+  ✔ Então o sistema deve responder com status 200                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveResponderComStatus(int)
+  ✔ E não deve haver horários disponíveis                                                # br.pucminas.agendafacil.bdd.ConsultaSteps.naoDeveHaverHorariosDisponiveis()
+
+@RF05 @RN03 @falha
+Cenário: Não consultar disponibilidade de data passada                                   # classpath:features/04_disponibilidade.feature:39
+  ✔ Dado que o momento atual é "2026-12-14T09:10"                                        # br.pucminas.agendafacil.bdd.AgendamentoSteps.queOMomentoAtualE(java.lang.String)
+  ✔ Quando o cliente consulta os horários disponíveis do serviço "Corte" em "2026-12-13" # br.pucminas.agendafacil.bdd.ConsultaSteps.oClienteConsultaOsHorariosDisponiveis(java.lang.String,java.lang.String)
+  ✔ Então o sistema deve rejeitar a solicitação com status 400 e erro "DATA_PASSADA"     # br.pucminas.agendafacil.bdd.AgendamentoSteps.oSistemaDeveRejeitarASolicitacao(int,java.lang.String)
