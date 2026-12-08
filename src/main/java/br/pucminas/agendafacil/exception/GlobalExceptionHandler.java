@@ -1,6 +1,5 @@
 package br.pucminas.agendafacil.exception;
 
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -33,9 +32,6 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-
-	/** SQLSTATE do PostgreSQL para violação de exclusion constraint. */
-	static final String EXCLUSION_VIOLATION = "23P01";
 
 	@ExceptionHandler(ApiException.class)
 	public ResponseEntity<ErroResponse> handleApi(ApiException ex) {
@@ -105,7 +101,7 @@ public class GlobalExceptionHandler {
 	 */
 	@ExceptionHandler(DataIntegrityViolationException.class)
 	public ResponseEntity<ErroResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
-		if (EXCLUSION_VIOLATION.equals(sqlState(ex))) {
+		if (SqlStates.isConflitoDeHorario(ex)) {
 			ConflitoException conflito = ConflitoException.horarioIndisponivel();
 			return build(conflito.getStatus(), conflito.getCodigo(), conflito.getMessage(), null);
 		}
@@ -124,15 +120,6 @@ public class GlobalExceptionHandler {
 	}
 
 	// ------------------------------------------------------------------
-
-	static String sqlState(Throwable ex) {
-		for (Throwable t = ex; t != null; t = t.getCause()) {
-			if (t instanceof SQLException sql && sql.getSQLState() != null) {
-				return sql.getSQLState();
-			}
-		}
-		return null;
-	}
 
 	private ResponseEntity<ErroResponse> fromErrorResponse(ErrorResponse er) {
 		HttpStatusCode code = er.getStatusCode();
