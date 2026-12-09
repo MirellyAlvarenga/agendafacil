@@ -1,0 +1,17 @@
+{
+  "experimento": "B-4cpus",
+  "endpoint": "GET /appointments/availability",
+  "vus": 30,
+  "duracao": "1m",
+  "executadoEm": "2026-12-08T22:49:33.064Z",
+  "requisicoes": 43782,
+  "rps": 729.47,
+  "tempoMedioMs": 39.64,
+  "medianaMs": 33.98,
+  "p90Ms": 71.38,
+  "p95Ms": 87.03,
+  "p99Ms": 122.59,
+  "maximoMs": 291.92,
+  "taxaErros": 0,
+  "checksOk": 1
+}

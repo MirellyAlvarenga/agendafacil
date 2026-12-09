@@ -1,0 +1,17 @@
+{
+  "experimento": "A",
+  "endpoint": "GET /appointments/availability",
+  "vus": 10,
+  "duracao": "1m",
+  "executadoEm": "2026-12-08T22:23:23.510Z",
+  "requisicoes": 6624,
+  "rps": 110.26,
+  "tempoMedioMs": 89.33,
+  "medianaMs": 88.12,
+  "p90Ms": 174.26,
+  "p95Ms": 194.92,
+  "p99Ms": 276.83,
+  "maximoMs": 481.88,
+  "taxaErros": 0,
+  "checksOk": 1
+}

@@ -1,0 +1,57 @@
+BEGIN
+INSERT 0 31280
+ANALYZE
+ total_com_historico 
+---------------------
+               33340
+(1 row)
+
+--- (1) consulta ATUAL: data_hora < fim AND data_hora_fim > inicio
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort (actual time=5.872..5.875 rows=10 loops=1)
+   Sort Key: data_hora
+   Sort Method: quicksort  Memory: 26kB
+   ->  Bitmap Heap Scan on agendamento (actual time=1.875..5.848 rows=10 loops=1)
+         Recheck Cond: ((status)::text = 'CONFIRMADO'::text)
+         Filter: ((data_hora < '2027-03-19 00:00:00'::timestamp without time zone) AND (data_hora_fim > '2027-03-18 00:00:00'::timestamp without time zone))
+         Rows Removed by Filter: 16660
+         Heap Blocks: exact=912
+         ->  Bitmap Index Scan on idx_agendamento_status (actual time=1.495..1.496 rows=32310 loops=1)
+               Index Cond: ((status)::text = 'CONFIRMADO'::text)
+ Planning Time: 0.730 ms
+ Execution Time: 6.012 ms
+(12 rows)
+
+--- (2) faixa fechada no dia (válido pela RN08: agendamento começa e termina no mesmo dia)
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_agendamento_data_hora on agendamento (actual time=0.040..0.052 rows=10 loops=1)
+   Index Cond: ((data_hora >= '2027-03-18 00:00:00'::timestamp without time zone) AND (data_hora < '2027-03-19 00:00:00'::timestamp without time zone))
+   Filter: ((status)::text = 'CONFIRMADO'::text)
+   Rows Removed by Filter: 10
+ Planning Time: 0.266 ms
+ Execution Time: 0.084 ms
+(6 rows)
+
+--- (3) sobreposição de intervalos, usando o índice GiST da exclusion constraint
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort (actual time=0.076..0.078 rows=10 loops=1)
+   Sort Key: data_hora
+   Sort Method: quicksort  Memory: 26kB
+   ->  Bitmap Heap Scan on agendamento (actual time=0.055..0.056 rows=10 loops=1)
+         Recheck Cond: ((tsrange(data_hora, data_hora_fim, '[)'::text) && '["2027-03-18 00:00:00","2027-03-19 00:00:00")'::tsrange) AND ((status)::text = 'CONFIRMADO'::text))
+         Heap Blocks: exact=1
+         ->  Bitmap Index Scan on agendamento_sem_conflito_horario (actual time=0.048..0.048 rows=10 loops=1)
+               Index Cond: (tsrange(data_hora, data_hora_fim, '[)'::text) && '["2027-03-18 00:00:00","2027-03-19 00:00:00")'::tsrange)
+ Planning Time: 0.296 ms
+ Execution Time: 0.124 ms
+(10 rows)
+
+ROLLBACK
+ total_apos_rollback 
+---------------------
+                2060
+(1 row)
+

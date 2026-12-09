@@ -1,0 +1,17 @@
+momento | container | CPU | memória
+19:23:41 | agendafacil-app | 56.47% | 269.5MiB / 1GiB
+19:23:41 | agendafacil-postgres | 0.01% | 63.77MiB / 11.57GiB
+19:23:50 | agendafacil-app | 226.33% | 274.2MiB / 1GiB
+19:23:50 | agendafacil-postgres | 69.33% | 63.99MiB / 11.57GiB
+19:23:59 | agendafacil-app | 227.28% | 274.3MiB / 1GiB
+19:23:59 | agendafacil-postgres | 83.17% | 67.55MiB / 11.57GiB
+19:24:08 | agendafacil-app | 205.71% | 274.7MiB / 1GiB
+19:24:08 | agendafacil-postgres | 69.50% | 63.73MiB / 11.57GiB
+19:24:16 | agendafacil-app | 204.33% | 274.4MiB / 1GiB
+19:24:16 | agendafacil-postgres | 101.94% | 64.15MiB / 11.57GiB
+19:24:25 | agendafacil-app | 208.81% | 284.7MiB / 1GiB
+19:24:25 | agendafacil-postgres | 76.43% | 64.17MiB / 11.57GiB
+19:24:34 | agendafacil-app | 204.98% | 298.9MiB / 1GiB
+19:24:34 | agendafacil-postgres | 76.92% | 63.73MiB / 11.57GiB
+19:24:41 | agendafacil-app | 170.40% | 283.4MiB / 1GiB
+19:24:41 | agendafacil-postgres | 65.00% | 64.25MiB / 11.57GiB

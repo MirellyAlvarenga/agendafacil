@@ -1,0 +1,14 @@
+
+==================== AgendaFácil - Experimento A-repeticao ====================
+Endpoint ............ GET /appointments/availability
+Usuários virtuais ... 10
+Duração ............. 1m
+Requisições ......... 12391
+
+Tempo médio ......... 47.5 ms
+Percentil 95 (p95) .. 97.74 ms
+Requisições/s (RPS) . 206.36
+Taxa de erros ....... 0.00 %
+
+(mediana 35.52 ms | p90 88.66 ms | p99 127.54 ms | máx 283.69 ms | checks ok 100.00 %)
+=================================================================================

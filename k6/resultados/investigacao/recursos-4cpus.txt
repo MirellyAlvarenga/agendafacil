@@ -1,0 +1,27 @@
+Amostragem de CPU durante uma rodada de 40 s com 30 VUs e a aplicação com 4 CPUs (docker update --cpus 4).
+lucid_hopper = container do k6 (gerador de carga). Máquina com 8 núcleos no total.
+
+19:49:47 | agendafacil-app | 150.66%
+19:49:47 | agendafacil-postgres | 77.66%
+19:49:47 | lucid_hopper | 165.32%
+19:49:54 | lucid_hopper | 191.76%
+19:49:54 | agendafacil-app | 447.58%
+19:49:54 | agendafacil-postgres | 374.71%
+19:50:02 | lucid_hopper | 190.60%
+19:50:02 | agendafacil-app | 389.23%
+19:50:02 | agendafacil-postgres | 382.51%
+19:50:10 | lucid_hopper | 173.72%
+19:50:10 | agendafacil-app | 365.65%
+19:50:10 | agendafacil-postgres | 301.41%
+19:50:18 | lucid_hopper | 232.77%
+19:50:18 | agendafacil-app | 440.05%
+19:50:18 | agendafacil-postgres | 299.21%
+19:50:26 | lucid_hopper | 152.25%
+19:50:26 | agendafacil-app | 407.00%
+19:50:26 | agendafacil-postgres | 295.09%
+19:50:33 | agendafacil-app | 0.21%
+19:50:33 | agendafacil-postgres | 0.00%
+19:50:39 | agendafacil-app | 0.23%
+19:50:39 | agendafacil-postgres | 9.48%
+19:50:45 | agendafacil-app | 0.27%
+19:50:45 | agendafacil-postgres | 0.00%
