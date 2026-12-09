@@ -29,6 +29,7 @@ As regras de negócio e as decisões técnicas estão em [docs/DECISOES.md](docs
 
 - [Tecnologias](#tecnologias)
 - [Pré-requisitos](#pré-requisitos)
+- [Configuração](#configuração)
 - [Como executar a aplicação](#como-executar-a-aplicação)
 - [Endpoints](#endpoints)
 - [Regras de negócio](#regras-de-negócio)
@@ -72,6 +73,24 @@ Não é preciso instalar Maven, PostgreSQL nem k6: o Maven vem pelo wrapper `./m
 git clone https://github.com/MirellyAlvarenga/agendafacil.git
 cd agendafacil
 ```
+
+## Configuração
+
+Não é preciso configurar nada para rodar: os valores padrão já funcionam com o `docker-compose.yml`. As configurações ficam em [src/main/resources/application.properties](src/main/resources/application.properties) e podem ser trocadas por variáveis de ambiente.
+
+| Propriedade | Variável de ambiente | Padrão | Para quê |
+|---|---|---|---|
+| `spring.datasource.url` | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/agendafacil` | Endereço do banco. No container da aplicação, o compose aponta para `postgres:5432` |
+| `spring.datasource.username` | `SPRING_DATASOURCE_USERNAME` | `agendafacil` | Usuário do banco |
+| `spring.datasource.password` | `SPRING_DATASOURCE_PASSWORD` | `agendafacil` | Senha do banco |
+| `app.zone` | `APP_ZONE` | `America/Sao_Paulo` | Fuso em que as datas da API são interpretadas e em que a "hora atual" é calculada |
+| `server.port` | `SERVER_PORT` | `8080` | Porta da API |
+
+Outras decisões fixas na configuração:
+
+- **O schema é criado só pelo Flyway** ([src/main/resources/db/migration/](src/main/resources/db/migration/)). O Hibernate apenas valida (`ddl-auto=validate`), porque a *exclusion constraint* da RN04 não pode ser gerada por ele.
+- **Recursos do container da aplicação** limitados a 2 CPUs e 1 GB no `docker-compose.yml`, para que os experimentos de desempenho rodem em condições equivalentes em qualquer máquina.
+- **Credenciais** `agendafacil`/`agendafacil` são só para ambiente local e de teste.
 
 ## Como executar a aplicação
 
@@ -117,6 +136,8 @@ Sobe um PostgreSQL temporário via Testcontainers, sem usar o `docker-compose.ym
 > No Windows (PowerShell ou cmd), use `mvnw.cmd` no lugar de `./mvnw`.
 
 ## Endpoints
+
+Foram implementados os **5 requisitos funcionais** do catálogo do enunciado, com os endpoints sugeridos. RF01, RF02, RF04 e RF05 têm cenários BDD; RF02, RF04 e RF05 são usados no Fault Injection; RF05 é o endpoint do teste de desempenho. O RF03 é coberto pelos testes unitários e de integração.
 
 | RF | Método | Caminho | Descrição | Respostas |
 |---|---|---|---|---|
