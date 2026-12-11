@@ -21,7 +21,7 @@ As regras de negócio e as decisões técnicas estão em [docs/DECISOES.md](docs
 | 3 | Igor Emanuel Andrade Reis |
 | 4 | Matheus Gaston Viana Silveira |
 | 5 | Paulo Henrique Fonseca de Assis |
-| 6 | _a preencher_ |
+| 6 | João Gabriel Santos |
 
 ---
 
