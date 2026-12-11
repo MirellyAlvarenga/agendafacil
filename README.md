@@ -18,7 +18,7 @@ As regras de negócio e as decisões técnicas estão em [docs/DECISOES.md](docs
 |---|---|
 | 1 | Mirelly Pego Cordeiro de Alvarenga |
 | 2 | Rafael de Faria Neves Alves Franco |
-| 3 | _a preencher_ |
+| 3 | Igor Emanuel Andrade Reis |
 | 4 | _a preencher_ |
 | 5 | _a preencher_ |
 | 6 | _a preencher_ |
